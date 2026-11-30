@@ -1,0 +1,9 @@
+target/
+.classpath
+.project
+.settings/
+*.log
+db.properties
+src/main/resources/db.properties
+syllabus-demo/target/
+syllabus-demo/src/main/resources/application-local.properties

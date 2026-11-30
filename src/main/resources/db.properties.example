@@ -1,0 +1,7 @@
+# Copy this file to db.properties (ignored by git) or set environment variables:
+#   CVB_DB_URL, CVB_DB_USER, CVB_DB_PASSWORD
+# Environment variables take precedence over db.properties.
+
+db.url=jdbc:mysql://localhost:3306/college_vehicle_booking?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+db.username=root
+db.password=YOUR_MYSQL_PASSWORD

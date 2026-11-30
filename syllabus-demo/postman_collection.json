@@ -1,0 +1,64 @@
+{
+  "info": {
+    "name": "College Vehicle Booking - Spring Boot REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET All Vehicles",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8082/api/vehicles"
+      }
+    },
+    {
+      "name": "GET Available Vehicles (minSeats=6)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8082/api/vehicles/available?minSeats=6"
+      }
+    },
+    {
+      "name": "GET Vehicle By ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8082/api/vehicles/1"
+      }
+    },
+    {
+      "name": "POST Create Vehicle",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vehicleNumber\": \"MH12POST01\",\n  \"vehicleModel\": \"Force Urbania\",\n  \"vehicleType\": \"Van\",\n  \"seatingCapacity\": 14,\n  \"availabilityStatus\": \"AVAILABLE\"\n}"
+        },
+        "url": "http://localhost:8082/api/vehicles"
+      }
+    },
+    {
+      "name": "PUT Update Vehicle",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vehicleNumber\": \"MH12POST01\",\n  \"vehicleModel\": \"Force Urbania AC\",\n  \"vehicleType\": \"Van\",\n  \"seatingCapacity\": 14,\n  \"availabilityStatus\": \"MAINTENANCE\"\n}"
+        },
+        "url": "http://localhost:8082/api/vehicles/1"
+      }
+    },
+    {
+      "name": "DELETE Vehicle",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8082/api/vehicles/1"
+      }
+    }
+  ]
+}

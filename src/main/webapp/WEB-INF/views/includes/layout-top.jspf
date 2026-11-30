@@ -1,0 +1,72 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><c:out value="${pageTitle}" default="College Vehicle Booking System" /></title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h2>College Transport</h2>
+            <span>Vehicle Booking Portal</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="${pageContext.request.contextPath}/dashboard"
+               class="${activeNav == 'dashboard' ? 'active' : ''}">Dashboard</a>
+
+            <c:if test="${sessionScope.loggedInUser.role == 'STAFF'}">
+                <a href="${pageContext.request.contextPath}/bookings/new"
+                   class="${activeNav == 'new-booking' ? 'active' : ''}">New Booking Request</a>
+                <a href="${pageContext.request.contextPath}/bookings"
+                   class="${activeNav == 'bookings' ? 'active' : ''}">My Booking Requests</a>
+                <a href="${pageContext.request.contextPath}/trips"
+                   class="${activeNav == 'trips' ? 'active' : ''}">My Trip History</a>
+            </c:if>
+
+            <c:if test="${sessionScope.loggedInUser.role == 'ADMIN'}">
+                <a href="${pageContext.request.contextPath}/bookings"
+                   class="${activeNav == 'bookings' ? 'active' : ''}">Booking Requests</a>
+                <a href="${pageContext.request.contextPath}/allocations"
+                   class="${activeNav == 'allocations' ? 'active' : ''}">Allocate Vehicle &amp; Driver</a>
+                <a href="${pageContext.request.contextPath}/vehicles"
+                   class="${activeNav == 'vehicles' ? 'active' : ''}">Vehicles</a>
+                <a href="${pageContext.request.contextPath}/drivers"
+                   class="${activeNav == 'drivers' ? 'active' : ''}">Drivers</a>
+                <a href="${pageContext.request.contextPath}/staff"
+                   class="${activeNav == 'staff' ? 'active' : ''}">Staff Management</a>
+                <a href="${pageContext.request.contextPath}/trips"
+                   class="${activeNav == 'trips' ? 'active' : ''}">Trip Records</a>
+            </c:if>
+
+            <c:if test="${sessionScope.loggedInUser.role == 'DRIVER'}">
+                <a href="${pageContext.request.contextPath}/trips"
+                   class="${activeNav == 'trips' ? 'active' : ''}">Assigned &amp; Past Trips</a>
+            </c:if>
+        </nav>
+        <div class="sidebar-footer">
+            College Vehicle Booking System<br>
+            MCA Advanced Java Project
+        </div>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <h1><c:out value="${pageTitle}" default="Dashboard" /></h1>
+            <div class="user-bar">
+                <span><c:out value="${sessionScope.loggedInUser.fullName}" /></span>
+                <span class="role-pill"><c:out value="${sessionScope.loggedInUser.role}" /></span>
+                <a href="${pageContext.request.contextPath}/logout" class="btn btn-secondary btn-sm">Logout</a>
+            </div>
+        </header>
+
+        <main class="content">
+            <c:if test="${not empty flashSuccess}">
+                <div class="alert alert-success"><c:out value="${flashSuccess}" /></div>
+            </c:if>
+            <c:if test="${not empty flashError}">
+                <div class="alert alert-error"><c:out value="${flashError}" /></div>
+            </c:if>
